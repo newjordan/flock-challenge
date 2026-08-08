@@ -950,20 +950,45 @@ fn run_cpu_window_after_persistent_gpu(
     }
 }
 
+/// Per-bits multiplier for the GPU grind dispatch window (r840).
+///
+/// Each `gpu_blake3_pow_scan` pays a fixed ~0.5 ms commit-and-spin
+/// roundtrip that is independent of the scanned window; the kernel takes
+/// the minimum matching offset over the whole window, so a wider window
+/// returns the same nonce as the serialized K=1 walk — only the number of
+/// roundtrips changes. Small blocks are kernel-cheap (2^14 nonces ≈ tens of
+/// µs) and commit-dominated, so K=4 drops the expected dispatch count from
+/// 1/(1−e⁻¹) ≈ 1.58 to 1/(1−e⁻⁴) ≈ 1.02 per grind. At 19-bit the kernel is
+/// no longer negligible and the multiplier backs off (K=2), then returns to
+/// K=1 where doubling the kernel would cost more than the roundtrip it
+/// saves.
+const fn gpu_grind_window_k(bits: u32) -> u32 {
+    match bits {
+        0..=16 => 4,
+        17..=18 => 2,
+        _ => 1,
+    }
+}
+
 fn gpu_blake3_pow_nonce(state_digest: &[u8; 32], bits: u32) -> Result<u64, String> {
     debug_assert!((GPU_GRIND_MIN_BITS..=32).contains(&bits));
+    // Dispatch window = K expected-hit blocks. The CPU prefetch window below
+    // keeps covering exactly one block, which is a subset of this window for
+    // every K ≥ 1, so GPU-first nonce selection stays byte-identical to the
+    // serialized walk (see `gpu_blake3_pow_nonce` doc invariant).
     let block_len = 1u32 << bits.min(24);
+    let scan_len = block_len.saturating_mul(gpu_grind_window_k(bits));
     let hybrid = grind_hybrid_enabled() && rayon::current_num_threads() > 1;
     let mut start = 0u64;
     loop {
         if !hybrid {
             if let Some(nonce) =
-                crate::gpu_commit::gpu_blake3_pow_scan(state_digest, start, block_len, bits)?
+                crate::gpu_commit::gpu_blake3_pow_scan(state_digest, start, scan_len, bits)?
             {
                 return Ok(nonce);
             }
             start = start
-                .checked_add(u64::from(block_len))
+                .checked_add(u64::from(scan_len))
                 .ok_or_else(|| "GPU grind nonce range exhausted".to_string())?;
             continue;
         }
@@ -1076,8 +1101,12 @@ fn gpu_blake3_pow_nonce(state_digest: &[u8; 32], bits: u32) -> Result<u64, Strin
         if let Some(nonce) = cpu_next {
             return Ok(nonce);
         }
-        start = next_start
-            .checked_add(u64::from(block_len))
+        // Total miss: advance past the whole dispatched window, not just the
+        // CPU prefetch block, so the window's trailing blocks (which the
+        // kernel already proved empty) are never re-scanned by the next
+        // dispatch.
+        start = start
+            .checked_add(u64::from(scan_len))
             .ok_or_else(|| "GPU grind nonce range exhausted".to_string())?;
     }
 }
