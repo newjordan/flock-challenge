@@ -74,6 +74,19 @@
 //! fresh independent sample of the same latent distribution, not a
 //! mechanism claim. This is the content delta for draw #9.
 //!
+//! NOTE (r860): draw #10 of the frontier-exact tree. r858 (d4a8ec8)
+//! resolved REJECTED at 1,772,069.17 (−2,889.40): median 147.931 ms — the
+//! frontier-exact tree's worst draw, at the pooled family mean. The tree's
+//! own five draws (147.690/147.713/147.733/147.748/147.931, mean 147.755,
+//! sd 0.089) are 2.3× tighter than the pooled 0.209 ms sd, giving a
+//! tree-conditioned t(4) prior P(next draw < 147.6902) ≈ 0.25 vs the pooled
+//! 0.09. New forensics on all 118 8/8-era trial arrays: corr(median,
+//! max-trial) = −0.011 with max-outliers +4…+49 ms present in EVERY run
+//! (tail-reduction definitively dead), while corr(median, p90) = +0.411 —
+//! run-to-run variance is scale-like, not a fixed per-process offset, so
+//! mechanism work must hunt scale, not startup. This comment is the content
+//! delta for draw #10.
+//!
 //! NOTE (r850): r848's draw of this tree PROMOTED at 3:52 PM
 //! (1,774,958.56, +272.87 over d9c87ea) — the family's second promotion in
 //! four draws (d9c87ea +425, b22c733 −752, ae49c62 −1,589, 54b8dbf +272),
