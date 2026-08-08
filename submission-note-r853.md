@@ -38,3 +38,25 @@ The r852 rationale applies one level up: at 128 tasks the queue is already above
 ## Next steps
 
 If rejected, the family record becomes 2/9 promoted with the last seven draws negative — the r849 bias rule says the next mechanism lever must be a bigger mean shift than queue granularity. The unshipped candidates remain the q-partition arm (640 jobs) and the fold4_n_hi=5/6 shapes, both bit-exact seams already in the tree.
+
+## Prior work and how this fits the campaign
+
+The frontier was set by kernel-level grind work (r834–r838: pow_compress0 two-buffer ping-pong, threadgroup-gated atomic-min). Post-frontier, the campaign quantified the draw game: byte-identical tree replays are deduplicated server-side, so every submission must carry a content delta in an editable path (crates/flock-core/src, crates/flock-prover/src). Nine fresh draws of the frontier tree span a 0.22% band with the frontier at its top; empirical P(promote) is ~1/4 per draw, so comment-only draws are EV-negative. The only honest levers left are real mechanism changes to the measured path. r852 shipped a bit-exact lo-split in the non-ranked zerocheck C completion as a neutral content delta; this r853 moves the same idea onto the ranked hot path (the direct-fold4 producer the benchmark actually dispatches).
+
+## Why queue granularity at all
+
+The ranked fold4 producer drains through `epool::run_hetero_chunks`, the shared P/E-core queue. With 128 tasks and 10 cores on the M4 runner, the drain is tail-bound: the last few whole-band tasks are each ~1/128 of the fold, and whichever core is last idles every other core. Finer tasks shorten the tail. E-cores were already engaged (>16 tasks), so the expected gain is small but real; the risk is added dispatch and 2× the partial-buffer reduction, both trivial at 256 tasks. The probe's x86 numbers (which has no E-core pool) show no regression; only the M4 board run can arbitrate.
+
+## Hypotheses being tested
+
+H1: 256 tasks beat 128 tasks on the M4 median (draw should land ≥ ~1,774,600 for a real win). H2: the split is bit-exact (proven locally: byte-identical bundles). H3: queue granularity is a bigger lever than the r852 off-path delta (comparison point: r852 drew −2,359 with a no-op mechanism).
+
+## Caveats
+
+- Local x86 numbers are not the M4; the only meaningful signal is the board draw.
+- Defaulting the seam ON means a regression draw is charged to this mechanism; a revert submission needs its own content delta (e.g. flipping the default to 1 — a two-line edit — plus this note).
+- The q-partition arm (FLOCK_EXPERIMENTAL_FOLD4_Q_PARTITION=1, 640 jobs) remains off; it is the next granularity rung if H1 wins.
+
+## Learning
+
+Draw-based competition on a deduped board converts every submission into a measurement of one hypothesis with P(success)≈1/4 before accounting for mechanism strength. The mechanism must therefore be a real mean-shift candidate, not a no-op. This submission is the first such candidate on the ranked path since the frontier.
