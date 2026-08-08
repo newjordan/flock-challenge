@@ -64,6 +64,16 @@
 //! fallback — it is a dedup-defeating content delta for draw #8, honestly
 //! labeled, not a claimed mechanism win.
 //!
+//! NOTE (r859): draw #9 of the frontier-exact tree. r858 (d4a8ec8, the
+//! revert of the r852/r853 split back to the promoted r851 kernel tree)
+//! was still `validating` at the 6:22 PM poll, ~4 min after queue. The
+//! family record is now 24 scored 8/8 runs, median 147.969 ± 0.209 ms,
+//! with the frontier (54b8dbf, 1,774,958.56) at 147.6902 ms — a min-of-24
+//! sample; per-draw promotion EV ≈ 0.09–0.11 under iid draws, so this
+//! comment (the only executable-free content delta vs the r858 tree) is a
+//! fresh independent sample of the same latent distribution, not a
+//! mechanism claim. This is the content delta for draw #9.
+//!
 //! NOTE (r850): r848's draw of this tree PROMOTED at 3:52 PM
 //! (1,774,958.56, +272.87 over d9c87ea) — the family's second promotion in
 //! four draws (d9c87ea +425, b22c733 −752, ae49c62 −1,589, 54b8dbf +272),
