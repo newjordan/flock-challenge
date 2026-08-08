@@ -972,10 +972,12 @@ const fn gpu_grind_window_k(bits: u32) -> u32 {
 
 fn gpu_blake3_pow_nonce(state_digest: &[u8; 32], bits: u32) -> Result<u64, String> {
     debug_assert!((GPU_GRIND_MIN_BITS..=32).contains(&bits));
-    // Dispatch window = K expected-hit blocks. The CPU prefetch window below
-    // keeps covering exactly one block, which is a subset of this window for
-    // every K ≥ 1, so GPU-first nonce selection stays byte-identical to the
-    // serialized walk (see `gpu_blake3_pow_nonce` doc invariant).
+    // Dispatch window = K expected-hit blocks. The GPU scans the whole
+    // window in one commit-and-spin roundtrip; the CPU prefetch covers the
+    // first block *after* the window (K ≥ 1), so on a window miss the walk
+    // advances past it with no gap and GPU-first nonce selection stays
+    // byte-identical to the serialized walk (see `gpu_blake3_pow_nonce` doc
+    // invariant).
     let block_len = 1u32 << bits.min(24);
     let scan_len = block_len.saturating_mul(gpu_grind_window_k(bits));
     let hybrid = grind_hybrid_enabled() && rayon::current_num_threads() > 1;
@@ -993,9 +995,9 @@ fn gpu_blake3_pow_nonce(state_digest: &[u8; 32], bits: u32) -> Result<u64, Strin
             continue;
         }
         let next_start = start
-            .checked_add(u64::from(block_len))
+            .checked_add(u64::from(scan_len))
             .ok_or_else(|| "GPU grind nonce range exhausted".to_string())?;
-        // The prefetch result is consumed only when the GPU block misses, so
+        // The prefetch result is consumed only when the GPU window misses, so
         // the GPU thread flags a hit as soon as its spin returns and the CPU
         // window bails between chunks instead of draining a scan whose result
         // is already dead. On a GPU miss the flag is never set and the window
@@ -1009,7 +1011,7 @@ fn gpu_blake3_pow_nonce(state_digest: &[u8; 32], bits: u32) -> Result<u64, Strin
         let (gpu_result, cpu_next) = match grind_worker::dispatch_async(
             state_digest,
             start,
-            block_len,
+            scan_len,
             bits,
             std::sync::Arc::clone(&stop),
             abort,
@@ -1065,7 +1067,7 @@ fn gpu_blake3_pow_nonce(state_digest: &[u8; 32], bits: u32) -> Result<u64, Strin
                     let gpu = crate::gpu_commit::gpu_blake3_pow_scan(
                         state_digest,
                         start,
-                        block_len,
+                        scan_len,
                         bits,
                     );
                     if abort && matches!(&gpu, Ok(Some(_))) {
