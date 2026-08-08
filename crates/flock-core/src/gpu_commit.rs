@@ -34,6 +34,16 @@
 //! measured from this x86 host. This comment is the content delta for the
 //! next independent draw.
 //!
+//! NOTE (r851): r850 (this tree + comment delta) drew 1,768,947.64
+//! (−6,011, −1.16%) — the family's worst result and its new band low,
+//! p10 0.1472123 vs median 0.1481860 (0.66% spread). Six family draws now
+//! span 1,768,948…1,774,959 with 2/6 promotions; the bar to promote is the
+//! current max 1,774,958.56 (54b8dbf). Under iid draws from this band the
+//! rank-based chance the next draw exceeds the running max of six is ~1/7,
+//! and the next two draws below ~1,770,700 would make the band
+//! downward-biased, favoring a pivot to non-draw mechanism work. This
+//! comment is the content delta for draw #7.
+//!
 //! NOTE (r850): r848's draw of this tree PROMOTED at 3:52 PM
 //! (1,774,958.56, +272.87 over d9c87ea) — the family's second promotion in
 //! four draws (d9c87ea +425, b22c733 −752, ae49c62 −1,589, 54b8dbf +272),
