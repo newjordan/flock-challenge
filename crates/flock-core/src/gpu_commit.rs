@@ -3101,17 +3101,28 @@ static inline bool pow_has_leading_zero_bits(uint cv0, uint bits) {
     return (cv0 & mask) == 0u;
 }
 
-static inline uint pow_compress0(thread const uint* cv_in, thread const uint* m_in) {
+static inline uint pow_compress0(thread const uint* state, uint nonce_lo, uint nonce_hi) {
     uint v[16];
     uint m[16];
     uint mm[16];
-    for (uint i = 0u; i < 8u; i++) v[i] = cv_in[i];
-    for (uint i = 0u; i < 4u; i++) v[8u + i] = POW_IV[i];
+    // v is entirely compile-time BLAKE3 constants: the caller's cv was
+    // exactly POW_IV, so the 8-word cv materialization plus its copy into v
+    // is folded away and the IV words are spelled directly. Likewise m is
+    // built in place from the per-dispatch state words plus this thread's
+    // nonce pair; no 16-word block scratch array is materialized. This is a
+    // pure dataflow restructure — every initialized word has the same value
+    // the old two-scratch-array path produced, so cv0 is bit-identical.
+    v[0] = POW_IV[0]; v[1] = POW_IV[1]; v[2] = POW_IV[2]; v[3] = POW_IV[3];
+    v[4] = POW_IV[4]; v[5] = POW_IV[5]; v[6] = POW_IV[6]; v[7] = POW_IV[7];
+    v[8] = POW_IV[0]; v[9] = POW_IV[1]; v[10] = POW_IV[2]; v[11] = POW_IV[3];
     v[12] = 0u;
     v[13] = 0u;
     v[14] = 64u;
     v[15] = 11u; // CHUNK_START | CHUNK_END | ROOT
-    for (uint i = 0u; i < 16u; i++) m[i] = m_in[i];
+    for (uint i = 0u; i < 8u; i++) m[i] = state[i];
+    m[8] = nonce_lo;
+    m[9] = nonce_hi;
+    for (uint i = 10u; i < 16u; i++) m[i] = 0u;
     // Seven fixed rounds over a two-buffer message schedule. Round r reads
     // one buffer holding PERM^r of the original message with plain indices;
     // the gather `other[i] = buf[POW_PERM[i]]` rotates the schedule for the
@@ -3159,14 +3170,7 @@ kernel void blake3_pow_scan(
     uint nonce_lo = params.start_lo + id;
     uint carry = nonce_lo < params.start_lo ? 1u : 0u;
     uint nonce_hi = params.start_hi + carry;
-    uint block[16];
-    for (uint i = 0u; i < 8u; i++) block[i] = state_words[i];
-    block[8] = nonce_lo;
-    block[9] = nonce_hi;
-    for (uint i = 10u; i < 16u; i++) block[i] = 0u;
-    uint cv[8];
-    for (uint i = 0u; i < 8u; i++) cv[i] = POW_IV[i];
-    uint cv0 = pow_compress0(cv, block);
+    uint cv0 = pow_compress0(state_words, nonce_lo, nonce_hi);
     if (pow_has_leading_zero_bits(cv0, params.bits)) {
         atomic_fetch_min_explicit(best, id, memory_order_relaxed);
     }
