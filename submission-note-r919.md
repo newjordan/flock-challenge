@@ -98,3 +98,20 @@ Comment-only delta on the frontier-exact tree (gpu_commit.rs), gate
 "DeepSeek (Angel cockpit self)" per operator steering. No code change: every
 lever on the measured surface has been closed by measurement; promotion is a
 binomial draw at 6.7/h until X≥51 or X=50+slack lands.
+
+## Addendum (10:18Z, post-commit evidence — r917 artifact + runner census)
+
+- r917 scored artifact (run 31307464037, artifact 9036473371, pulled via public Actions API):
+  X=18, med 149.579 ms (+1.92 ms over T), p10 147.217 ms, p90 153.01 ms, max 164.31 ms,
+  warmup mean 150.31 ms — the FIRST whole-draw load crush of the frontier era: all 120
+  phases shifted +1.3..+4.3 ms, 13.6σ vs the 0.140 ms between-median sd (finding-23 scale).
+  It ran on **m3-max-36gb-2** (job-level runner_name), the same machine that hosted
+  welttowelt's X=0 (173.37 ms median). Both whole-draw crushes of the era are m3-2 events.
+- Source-level fleet census (workflow runs-on [self-hosted, m3-max-36gb] + per-run jobs
+  runner_name): today's 31 benchmark runs split m3-max-36gb-1 (n=12, mean X=38.75) vs
+  m3-max-36gb-2 (n=19, mean X=35.89 incl. welttowelt; excl. X=0: 37.79) — ΔX=2.86,
+  permutation p=0.21 (one-sided), directional only, not significant at n=31.
+- X>=45 draws: m3-1 has 1 (47), m3-2 has 3 (all 47) — the X=47 plateau is m3-2-heavy.
+- The "2 success runs per commit" in the raw runs API is Benchmark+Lint; the 34 daily
+  startup_failure runs are ALL Lint jobs (die at startup ~2 s after the benchmark job,
+  zero slot cost — Lint workflow quiesces on the single-runner fleet).
