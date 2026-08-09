@@ -15321,3 +15321,13 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // idle ~5.75 h. Runner live-attribution works (jobs API): r902->m1, r903->m2.
 // m1 carries ~15x promotion EV (perm p=0.042); dispatch picks the runner.
 //
+
+// NOTE (r905): auto-draw #54 of the frontier-exact tree, fired Sun Aug  9 08:15:47 AM UTC 2026Z after
+// r904's verdict. r904 (462f43f6, commit be2f120) validating; r903 REJECTED
+// 1,772,312.77 (-2,955.57), med 147.9107 ms, X=40, p10 146.9209, runs z=0.00
+// (perfect iid), warmup drift -0.34 ms (4th consecutive load-departure draw).
+// Frontier still 6ef409c (1,775,268.34, med 147.664437); 35 post-frontier
+// scored draws, 0 promotions; 0 of 2,013 scored rows below T. gopikannappan
+// idle ~5.75 h. Runner live-attribution (jobs API): r902->m1, r903->m2; m1
+// carries ~15x promotion EV (perm p=0.042); dispatch picks the runner.
+//
