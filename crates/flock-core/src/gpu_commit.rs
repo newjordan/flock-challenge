@@ -15414,3 +15414,19 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // 40 own-draw intervals mean/median 538 s, range 532-541 s; the era's only
 // unlogged stall is r903->r904 (08:00:01 -> 08:06:13Z, no r904 watcher log).
 //
+
+// NOTE (r913): auto-draw #59 of the frontier-exact tree, fired Sun Aug  9 09:35:14 AM UTC 2026Z after
+// r912's verdict. Corrected runner census (78 draws, all matched to runs
+// within 120 s via the public Actions API): m1 (m3-max-36gb-1) p_hat 0.3887
+// (n=38, incl. the frontier's X=50) vs m2 (m3-max-36gb-2) p_hat 0.3749
+// (n=39, max 48) - statistically indistinguishable (t=1.15, p~0.25); the
+// earlier 8.5x EV split was a small-sample time confound. CONCURRENT
+// validation exists: 4 overlapping BLAKE3 run pairs in the last 24 h (e.g.
+// gopikannappan ca5f8980 overlapped our f44d4328 18:27-18:36Z on separate
+// runners), 2932 cross-solver overlap pairs among 1982 resolved board rows,
+// yet ZERO same-solver overlaps ever - the 1-in-flight cap is self-imposed
+// and a same-solver concurrency probe is the next volume experiment.
+// Promotion chain this era: georgwiese 1,773,869 -> 26709ed8 1,774,260 ->
+// d9c87ea3 1,774,686 -> 54b8dbfb 1,774,959 -> 6ef409ce 1,775,268 (frontier,
+// med 147.664437 = T). Per-draw EV to beat T stays ~0.94%.
+//
