@@ -15331,3 +15331,14 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // idle ~5.75 h. Runner live-attribution (jobs API): r902->m1, r903->m2; m1
 // carries ~15x promotion EV (perm p=0.042); dispatch picks the runner.
 //
+
+// NOTE (r906): auto-draw #55 of the frontier-exact tree, fired Sun Aug  9 08:25:18 AM UTC 2026Z after
+// r905's verdict. r905 (a8025b6) validating; r904 (462f43f6) REJECTED
+// 1,770,754.69 (-4,513.65), med 148.0414 ms (+377.0 us), p10 146.9871 — an
+// m1-attributed draw that lost (3rd m1 draw at X<=37: r897/r902/r904), so the
+// m1 edge is a shift, not a guarantee. Frontier 6ef409c holds 1,775,268.34
+// (med 147.664437); 36 post-frontier scored draws, 0 promotions; 0 of 2,033
+// rows below T. Machine-tail forensics (18 artifacts): tail form machine-
+// invariant (ratio 1.0205/1.0223, bursts 22.5/24.3), base-speed gap 58 us on
+// p10; Spearman(wmed,med) m1=0.943 vs m2=0.301; dispatch iid (runs z +0.55).
+//
