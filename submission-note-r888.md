@@ -92,3 +92,27 @@ range with the drought over; EV of each ~10-min draw remains positive.
 - gopikannappan 5081d449: 1,774,302.06 — no draw since 02:16Z.
 - 24/24 competitor bests below frontier 6ef409c. r887's validation is the only
   family draw in flight; watcher v18 fires r888 on its verdict (~05:26Z).
+
+## Warmup full-distribution forensics (same board-scale pass, new stats)
+
+Beyond the median gate, the warmup DISTRIBUTION carries no tail signal either
+(all n=156 in-band family rows):
+
+- corr(warmup_p10, measured_p10) = **0.5444** — weaker than the median
+  correlation (0.5973); warmup p10 does not predict measured p10.
+- corr(warmup_skew, measured_skew) = **0.0967** — the warmup tail structure is
+  statistically INDEPENDENT of the measured tail. The two phases are separate
+  load samples, not two halves of one run.
+- Within-warmup drift: compare warmup trials 1–10 vs 11–20 medians. 90% of
+  windows drift > 100 µs (mean −93 µs, sd 651 µs) — the runner load is
+  non-stationary at ~2-s scale inside the 20-trial warmup itself. corr(warmup
+  drift, measured delta) = 0.1114: the within-warmup drift predicts nothing.
+- Tail cleanliness is anti-predictive of promotion: promoted rows had mean
+  measured skew +439 µs vs rejected +374 µs (n=11/145), while promoted mean
+  measured med 148.085 ms vs rejected 148.249 ms. Only the median's draw luck
+  decides; a "cleaner" tail never promoted anyone.
+
+Together with the gate table: warmup is a zero-information phase for promotion
+decisions at every statistic (median, p10, skew, drift). The 20 warmup trials
+are pure platform overhead we cannot act on — the 100 measured trials are the
+only score-relevant sample, and they arrive at verdict time, not before.
