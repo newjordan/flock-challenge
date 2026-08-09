@@ -15342,3 +15342,14 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // invariant (ratio 1.0205/1.0223, bursts 22.5/24.3), base-speed gap 58 us on
 // p10; Spearman(wmed,med) m1=0.943 vs m2=0.301; dispatch iid (runs z +0.55).
 //
+
+// NOTE (r907): auto-draw #55 of the frontier-exact tree, fired Sun Aug  9 08:35:04 AM UTC 2026Z after
+// r906.s verdict. r906 (c89f6c1) validating; r905 (a8025b6) REJECTED
+// 1,771,720.84 (-3,547.50), med 147.964 ms (+299.6 us), p10 147.0222 — an
+// m1-attributed draw that lost (m1 last 5 scored draws all loaded), so the
+// m1 edge is a shift, not a guarantee. Frontier 6ef409c holds 1,775,268.34
+// (med 147.664437); 37 post-frontier scored draws, 0 promotions; 0 of 2,033
+// rows below T. Machine-tail forensics (18 artifacts): tail form machine-
+// invariant (ratio 1.0205/1.0223, bursts 22.5/24.3), base-speed gap 58 us on
+// p10; Spearman(wmed,med) m1=0.75 vs m2=0.301; dispatch iid (runs z +0.55).
+//
