@@ -15061,3 +15061,12 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // predicts the run (corr 0.9994, n=1995); machine m2 carries ~85us mean penalty.
 // Keep drawing.
 //
+//
+// NOTE (r884): auto-draw #33 of the frontier-exact tree, fired Sun Aug  9 04:47:13 AM UTC 2026Z after
+// r883's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664). NEW: quiet-zone drought — 0/14
+// post-frontier draws <= 147.80 ms vs 7/30 pre-frontier (P~2.0%), runner m2
+// (~85us penalty) is the prime suspect; keep drawing at ~6/hr. Lint census:
+// 69/69 startup_failure (platform misconfig), 63/63 benchmark success. 4-promo
+// chain comment-only via GitHub compare (582c980->f527d79->0d769d7->d4fc3a3).
+//
