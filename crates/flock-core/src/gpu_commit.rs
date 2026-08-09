@@ -15485,3 +15485,16 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // day, machine split) remain measured-dead; promotion needs X=50 + favorable
 // slack or X>=51; T = 147.664437 ms (frontier 6ef409ce, X=50, only one ever).
 //
+
+// NOTE (r918): auto-draw #63 of the frontier-exact tree, fired Sun Aug  9 10:14:39 AM UTC 2026Z after
+// r917's verdict. NEW PRIMARY EVIDENCE this draw: first local-density
+// calibration AT the promotion boundary T=147.664437 ms from 4,700 pooled
+// post-frontier trials: trials within +/-eps of T are symmetric (99 below /
+// 93 above at 50us, z=-0.43), so the X=50 slack event is a measured fair
+// coin (P=0.48-0.54), closing open lead 18 without any rejected X=50 draw.
+// EV/draw = P(X>=51)=0.6190% + P(slack)*P(X=50)=0.487*0.4525% = 0.8393%/draw,
+// E~119 draws ~17.8 h at the 6.7/h cap; 47-draw drought P(0)=0.67 is the
+// expectation. X=47 double in last 10 draws (1.23% iid event) shows no
+// temporal regime (runs z=+0.68, lag-1 ac -0.07). All levers remain
+// measured-dead; promotion needs X=50+favorable slack or X>=51.
+//
