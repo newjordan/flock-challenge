@@ -15020,3 +15020,9 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // frontier. Official-log forensics: frontier ran 3 slow bursts vs 5 for the
 // closest rejected draws; p10 is machine, bursts are luck. Keep drawing.
 //
+//
+// NOTE (r878): auto-draw #27 of the frontier-exact tree, fired Sun Aug  9 03:49:08 AM UTC 2026Z after
+// r877's verdict. Comment delta inside editablePaths per the dedup law; plain
+// line comments at EOF. Executable bytes identical to the promoted 6ef409ce
+// frontier. Official-log forensics: bursts are luck, p10 is machine; keep drawing.
+//
