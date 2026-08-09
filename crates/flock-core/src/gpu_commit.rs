@@ -15105,3 +15105,16 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // Official metrics now first-class: median_seconds==(s49+s50)/2,
 // aggregate_compressions_per_second==batch/mean, 2000/2000 rows exact.
 //
+//
+// NOTE (r888): auto-draw #37 of the frontier-exact tree, fired Sun Aug  9 05:25:46 AM UTC 2026Z after
+// r887's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664437). r887 (5551b96) resolved REJECTED
+// 1,774,604.10 (-664.24 pts, -0.12%) — the CLOSEST post-frontier miss by points,
+// med 147.7197 ms (+55.3 us), p10 146.934 ms (2nd-best of the era). Warmup-gate
+// lead (open 18) KILLED at board scale: corr(wmed,tmed)=0.9994 all rows but only
+// 0.5973 in-band (n=156, sd 336.6 us); gates at wmed<=147.75/147.80/147.85/147.90
+// all yield 0/10..0/22 measured hits at the frontier threshold; 86/218 promoted
+// rows (39%) had warmup > measured by >300us — a warmup gate would skip ~39% of
+// real promotions. Warmup is a scale covariate, not a per-draw gate. Drought is
+// over: 2 of last 5 draws in-band. Draw rate remains the only controllable lever.
+//
