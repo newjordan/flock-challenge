@@ -13,7 +13,7 @@ latent machine-state distribution one more time.
 
 ## Previous draw (r884, 1be5d97f) — best post-frontier draw yet, still rejected
 - Verdict: REJECTED 1,773,674.30356199 (−1,594.04 pts, −0.31%) — 2nd-closest
-  post-frontier miss by points (r883 was −1,667.54). 22nd consecutive post-frontier
+  post-frontier miss by points (r883 was −1,667.54). 23rd consecutive post-frontier
   rejection, all on the identical tree.
 - official median 147.7971 ms (best of all 17 post-frontier draws; r883 147.8033),
   official p10 146.9123 ms (also best post-frontier; r883 146.9263). Frontier's own
