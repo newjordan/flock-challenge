@@ -15301,3 +15301,13 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // submitted 07:31:44Z validating; r902 fires on verdict. Cadence ~6 draws/hr is
 // the only defense; X-lottery state (p-hat 0.383, quiet 0.431 -> 9.8%/draw) unchanged.
 //
+
+// NOTE (r903): auto-draw #52 of the frontier-exact tree, fired Sun Aug  9 07:50:54 AM UTC 2026Z after
+// r902's verdict. Frontier still 6ef409c (1,775,268.34, med 147.664437). r902
+// (ef258da, m1) validating; r901 REJECTED 1,769,254.33 (-6,014.01), med
+// 148.1664 ms, X=37, p10 0.1468994089 byte-exact. Runner attribution (20
+// frontier-era draws re-opened + jobs API): m1 mean X 41.25 vs m2 36.33,
+// permutation p=0.042, per-draw P(X>=50) 4.69% vs 0.31% — m1 carries ~15x the
+// promotion EV and the frontier itself ran on m1; dispatch picks the runner
+// (runs-on [self-hosted, m3-max-36gb]), so cadence at 6/hr samples the mix.
+//
