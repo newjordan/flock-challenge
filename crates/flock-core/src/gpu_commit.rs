@@ -14991,3 +14991,11 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // line comments at EOF (v4 watcher — no inner-doc placement). Executable bytes
 // remain identical to the promoted 6ef409ce frontier.
 //
+//
+// NOTE (r874): auto-draw #23 of the frontier-exact tree, fired Sun Aug  9 03:08:37 AM UTC 2026Z after
+// r873's verdict. Comment delta inside editablePaths per the dedup law; plain
+// line comments at EOF. Executable bytes remain identical to the promoted
+// 6ef409ce frontier. p10 forensics: rejected draws carry fast-base p10
+// (r871 146.998, r872 146.919 ms) with contaminated tails — draws are samples
+// of one latent distribution; keep drawing.
+//
