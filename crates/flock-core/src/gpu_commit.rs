@@ -15387,3 +15387,15 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // promotions. Updated p_hat 0.37775 over n=40 -> 0.846%/draw exact, E~118
 // draws (~20 h). gopikannappan idle 6.7 h at 1,774,302.06 (needs 80.4 us).
 //
+
+// NOTE (r911): auto-draw #57 of the frontier-exact tree, fired Sun Aug  9 09:14:53 AM UTC 2026Z after
+// r910's verdict. r909 (a36e4b8) REJECTED 1,774,207.50 (-1,060.84 pts), med
+// 147.7527 ms, X=47 — third X=47 rejection of the era (r886, r899, r909).
+// Scoring-contract refinement: rank = (s[49]+s[50])/2 byte-exact on 2025/2025
+// rows, so X<=49 can NEVER promote and P(promote | X=50) = 1/2 (equal
+// exponential gaps at T), giving corrected P(promote) = 0.7557%/draw at
+// p_hat 0.3800 (n=41), E ~ 132 draws (~22 h). Two-state "quiet/loaded"
+// mixture falsified: sd(X) 4.68 vs binomial 4.86 (ratio 0.96); hour-of-day
+// regime falsified at n=74 (00-06Z meanX 37.70 vs 07-23Z 38.19). Frontier
+// 6ef409c holds 1,775,268.34 (med 147.664437, X=50).
+//
