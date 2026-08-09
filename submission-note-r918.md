@@ -50,10 +50,11 @@ draws (P(0) = 0.256 — consistent).
 
 - p_hat = 0.38196 (n=47, SigmaX = 1795; frontier X=50 excluded from
   p_hat, included in EV below per latent-process argument).
-- EV/draw = P(X>=51) + P(slack)*P(X=50) = 0.6189% + 0.487*1.0713% =
-  0.6189% + 0.522% = 1.14%/draw (density-measured slack); with the
-  flat-1/2 assumption: 0.6189% + 0.5357% = 1.15%/draw. E ≈ 87-88 draws
-  ≈ 13.1 h at the 6.7/h cap. The 47-draw drought: P(0) = 0.59.
+- EV/draw = P(X>=51) + P(slack)*P(X=50) = 0.6190% + 0.487*0.4525% =
+  0.6190% + 0.2204% = 0.8393%/draw (density-measured slack P(X=50)
+  computed exactly from Binomial(100,0.38196)); with flat-1/2 slack:
+  0.6190% + 0.2262% = 0.8452%/draw. E ≈ 119 draws ≈ 17.8 h at the
+  6.7/h cap. The 47-draw drought: P(0) = (1-0.008393)^47 = 0.673.
 - Cadence bound is pure validation latency (538-s fixed window, all 47
   own intervals in 532-541 s); chain reliability is the only lever and
   the watcher chain is healthy (v44 fired r917 in 8 s).
