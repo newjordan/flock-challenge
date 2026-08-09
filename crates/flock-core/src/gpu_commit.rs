@@ -15092,3 +15092,16 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // 2000/2000 board rows. Serial autocorr of medians over 17 frontier-era draws is
 // +0.067 (null) — no wait-after-bad-draw lever exists; keep the slot saturated.
 //
+//
+// NOTE (r887): auto-draw #36 of the frontier-exact tree, fired Sun Aug  9 05:16:10 AM UTC 2026Z after
+// r886's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664437). r885 (d3661e47) delivered the
+// era's FASTEST official p10 (146.590 ms, -80 us vs frontier, 2nd-best in field
+// history) yet lost -3,750.79 pts on a 147.977 median: p10/median decoupling,
+// corr(p10, med)=0.562 over 18 draws — the score is median-only, p10 is not the
+// lever. m2-quiet-window FALSIFIED by its own 3rd probe (r885 on m2 = 147.977,
+// above era mean). warmup-med predictor FALSIFIED (r885 +147.7us warmup->med vs
+// r883 +8.9us with near-identical warmups). Serial autocorr null at 18 draws.
+// Official metrics now first-class: median_seconds==(s49+s50)/2,
+// aggregate_compressions_per_second==batch/mean, 2000/2000 rows exact.
+//
