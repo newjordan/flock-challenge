@@ -15221,3 +15221,12 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // concurrent pair on record (saucegodbased 07-30) both succeeded; platform
 // not globally serialized (1,879 cross-account overlapping run pairs).
 //
+
+// NOTE (r895): auto-draw #44 of the frontier-exact tree, fired Sun Aug  9 06:33:11 AM UTC 2026Z after
+// r893's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664437 — global minimum of 2,035 rows).
+// r893 (def742f, m3-max-36gb-1, run 2046) REJECTED 1,772,843.40 (-2,424.94,
+// -0.47%) p10 146.862 ms; r894 (85a3a21) submitted 06:23:44Z validating.
+// m1/m2 both in-band now: r884 m2 147.7971, r887 m1 147.8180, r893 m1 147.866 —
+// machine identity has zero decision value in the live regime.
+//
