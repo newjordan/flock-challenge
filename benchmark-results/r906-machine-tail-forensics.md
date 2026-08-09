@@ -119,3 +119,18 @@ range 439,183-440,495 bytes (0.30% spread), corr(proof_bytes, median)
 ~0.35 us of the ~570 us median spread. Proof serialization/write/verify
 is ~116 us of the 148 ms trial, seed-dependent (same tree, 19 draws),
 and far below the 1,000 us bar of a state shift. Not a lever.
+
+## 8. r905 closes the warmup-median question: era-minimum wmed, mid-pack X
+
+r905 (run 31303115401) resolved REJECTED 1,771,720.84 (-3,547.50) at
+08:25Z, m1 (artifact runner.txt gajs confirmed), med 147.9601 ms
+(+295.7 us), p10 147.0222, ratio 1.0196, X = 40, wmed 147.4639 ms — the
+LOWEST warmup median of the entire frontier era (below the frontier's own
+147.625) — and still landed mid-pack at X=40 with a +496 us warmup->
+measured delta (load arrived after the warmup phase). The m1
+Spearman(wmed, med) ordering collapses at n=11 (r905 is wmed-rank 1 but
+med-rank 5); combined with r904's counterexample, warmup-median ranks
+nothing reliably on either machine. m1's last 6 scored draws are all
+loaded/edge (37,37,37,37,40 + r898 35): every m1 quiet draw is in the
+past, so the machine-attribution EV (m1 p-hat 0.4036, P(X>=50) 3.2% at
+n=11) is being dragged down by the current regime, not up.
