@@ -1,0 +1,9 @@
+Sun Aug  9 01:24:11 AM UTC 2026
+submission: de9ca7df-bf3f-459a-b274-86497d94cdd6
+status: validating
+note: 6.3 KiB
+commit: d29e6b3
+resolved Sun Aug  9 01:34:07 UTC 2026
+REJECTED score 1771790.69065198 (-3167.87, -0.61%)
+score-derived median 147.959 ms, p10 0.1468648536
+16th consecutive post-frontier miss; 10-minute slot consistent with serial-runner model
