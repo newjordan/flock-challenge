@@ -15133,3 +15133,19 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // 86/218 promotions would have been skipped. Draw rate is the only lever; serial
 // cadence at the 1-in-flight cap continues.
 //
+//
+// NOTE (r890): auto-draw #39 of the frontier-exact tree, fired Sun Aug  9 05:44:48 AM UTC 2026Z after
+// r889's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664437 — global minimum of 2,035 rows).
+// r888 (169b797, m3-max-36gb-2) resolved REJECTED 1,769,893.89 (-5,374.45,
+// -1.04%) with med 148.1128 ms (+448.4 us behind frontier) — its p10 146.957 was
+// near era-best (4th of the 18-draw era: 146.582/146.590/146.671/146.957) yet
+// med fell to near-era-worst (only r878 148.134 is worse), a 1.156 ms p10->med
+// gap, the largest of the era: the middle quantiles were contaminated, not the
+// tail. Warmup med 148.2847 -> measured 148.1128 = -171.9 us (first negative
+// warmup delta of the era) — even a measured-faster-than-warmup draw cannot
+// beat a 148.1 med. p10/median decoupling (r885 note) reconfirmed at extreme.
+// Runner split: r883 m2, r884 m2, r885 m2, r886 m2, r887 m1, r888 m2 — 5 of
+// last 6 on m2; in-band medians on BOTH machines. Draw rate remains the only
+// lever; serial cadence at the 1-in-flight cap continues.
+//
