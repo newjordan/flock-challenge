@@ -36,8 +36,8 @@ the raw density of trials within a few hundred us of T):
 
 X=47 at 08:54 (r909) and 09:45 (r914) = 2 of the last 10 draws;
 P(>=2 in 10 | p=0.01604/draw) = 1.06% exact — notable but NOT a regime:
-runs test on the X>=45 flag over all 47 draws gives 8 runs vs E=8.3,
-z=-0.30 (n1=4, n0=43), and lag-1 autocorr of X = -0.068. Lead 24's
+runs test on the X>=45 flag over all 47 draws gives 9 runs vs E=8.3,
+z=+0.68 (n1=4, n0=43), and lag-1 autocorr of X = -0.07. Lead 24's
 "X=47 plateau" hypothesis (mode at T+95us, hard floor) has no temporal
 structure: the 4 X=47 draws are scattered at 05:06, 07:12, 08:54, 09:45
 with inter-arrivals 126, 102, 51 min. Poisson(0.754) P(>=4 in 47 draws)

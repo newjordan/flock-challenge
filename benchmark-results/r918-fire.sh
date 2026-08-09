@@ -65,7 +65,7 @@ cat >> crates/flock-core/src/gpu_commit.rs << NOTE
 // EV/draw = P(X>=51)=0.6190% + P(slack)*P(X=50)=0.487*0.4525% = 0.8393%/draw,
 // E~119 draws ~17.8 h at the 6.7/h cap; 47-draw drought P(0)=0.67 is the
 // expectation. X=47 double in last 10 draws (1.23% iid event) shows no
-// temporal regime (runs z=-0.30, lag-1 ac -0.068). All levers remain
+// temporal regime (runs z=+0.68, lag-1 ac -0.07). All levers remain
 // measured-dead; promotion needs X=50+favorable slack or X>=51.
 //
 NOTE
