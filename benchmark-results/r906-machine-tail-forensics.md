@@ -99,3 +99,14 @@ scored validation). r905 dispatched to m1 (jobs API 08:16Z) — the
 third consecutive m1-m1 pair of the era (r897/r898/r899 were m1-m1-m1),
 so machine repeats are ordinary; its EV is ~3.3% (m1 marginal), not
 the "highest since the frontier" 7.4% the r905 doc predicted.
+
+## 6. Fresh board fact: first non-gopikannappan competitor draw of the era
+
+Fresh 2,055-row API dump (08:18Z, yukon-api-prod.fly.dev): welttowelt
+drew at 07:30:43Z — their first submission in 3.5 days — scoring
+1,512,049.74 (med ~173 ms, 85% below the frontier; their lifetime best
+is 1,737,146 accepted). This is the first non-gopikannappan competitor
+draw since 08-08T21:04Z (gopikannappan, idle 6 h 10 m since 02:16Z,
+holds 1,774,302.06; georgwiese idle ~33 h; RealAdii idle ~32.5 h).
+Standings unchanged; the field has drawn exactly once (weakly) in the
+6.1 h since the frontier promoted.
