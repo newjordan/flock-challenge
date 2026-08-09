@@ -56,7 +56,31 @@ story (leads 13/22) holds only at the top of the m1 median ranking (Spearman
   expected (sd 1.82, z≈+0.55) — iid, matching finding 21's trial-level
   whiteness.
 
-## 4. Warmup-median vs measured median: the m1 ordering was luck of n=6
+## 4. Corrected machine census: the m1 edge is real but NOT significant
+
+Full machine attribution (artifact runner.txt for 18 runs + jobs-API
+runner_name for r898/r902/r904/r905, cross-checked against the r902
+doc's table): m1 n=10 {50,41,42,41,37,35,47,37,37,37} mean X 40.40,
+p-hat 0.4040 -> P(X>=50) = 3.27%/draw; m2 n=13
+{41,40,42,47,30,31,34,34,43,32,34,28,40} mean X 36.62, p-hat 0.3662 ->
+0.42%/draw. EV ratio 7.7x, permutation one-sided p = 0.062, two-sided
+p = 0.121 (400k shuffles) — the r905 doc's "15x, perm p=0.042" was a
+small-sample artifact of partial attribution (it counted only 6 m1
+draws; r895/r898/r901 were also m1). Directionally m1 is still the
+better ticket, but r905's "highest-EV draw since the frontier" framing
+was overstated, and r904 (m1, X=37) already landed as a loaded draw.
+
+The robust new fact: the two-state quiet/loaded split (gap at 37/40,
+leads 17-18) exists WITHIN each machine, not between them. m1's draws
+are themselves bimodal — low {35,37,37,37,37} p-hat 0.366, high
+{41,41,42,47,50} p-hat 0.442 (P(X>=50|high) = 14.3%) — and m2's are too
+(low {28,30,31,32,34,34,34} p-hat 0.319, high {40,40,41,42,43,47}
+p-hat 0.422, 6.9%). Neither machine is "the quiet machine"; both
+machines experience quiet and loaded co-tenant regimes, and the machine
+only shifts the whole distribution ~3-4 X. State-conditioned EV:
+m1-high 14.3%, m2-high 6.9%, low states ~0.05%.
+
+## 5. Warmup-median vs measured median: the m1 ordering was luck of n=6
 
 r904 (run 31302721143) resolved REJECTED 1,770,754.69 (-4,513.65) at 08:15Z
 on m1 (artifact runner.txt gajs-MacBook-Pro-108.local confirmed) with X=37,
@@ -71,5 +95,7 @@ but re-priced with r904: m1 p-hat 0.4157 -> P(X>=50) = 5.46%/draw (was
 7.4% at n=6), m2 p-hat 0.3700 -> 0.536%/draw; and 3 of m1's 7 draws are
 the X=37 loaded state — m1 is the faster machine, not a guaranteed quiet
 one. No pre-dispatch gate exists on any of this (warmup is inside the
-scored validation); the only action this changes is expectation-setting
-for r905, whose machine is unknowable until ~2 min after dispatch.
+scored validation). r905 dispatched to m1 (jobs API 08:16Z) — the
+third consecutive m1-m1 pair of the era (r897/r898/r899 were m1-m1-m1),
+so machine repeats are ordinary; its EV is ~3.3% (m1 marginal), not
+the "highest since the frontier" 7.4% the r905 doc predicted.

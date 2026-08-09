@@ -9,12 +9,15 @@ gopikannappan idle ~6 h.
 
 ## 1. r904: the m1 draw that lost — machine base-speed is not destiny
 
-r904 was jobs-attributed to m1 (the 7.4%-per-draw machine, perm p=0.042)
-and still lost by 377 us with med 148.0414 — landing exactly in the
-m1-loaded cluster (r897 148.043, r902 148.166). Together with r897/r902,
-m1 has now produced 3 of its 9 attributed draws at X <= 37: the m1 edge
-is a distributional shift, not a guarantee. Post-frontier census now 36
-scored draws, 0 promotions; 0 of 2,033 board rows below T.
+r904 was jobs-attributed to m1 (artifact runner.txt confirmed
+gajs-MacBook-Pro-108.local) and still lost by 377 us with med 148.0414 —
+landing exactly in the m1-loaded cluster (r897 148.043, r901 148.166,
+r902 148.157). Corrected full-attribution census (m1 n=10, m2 n=13;
+artifact runner.txt + jobs API): m1 mean X 40.40 -> P(X>=50) =
+3.27%/draw, m2 mean X 36.62 -> 0.42%/draw, EV ratio 7.7x, permutation
+p = 0.062 one-sided / 0.121 two-sided. The r905 doc's "m1 = 7.4%/draw,
+15x, perm p=0.042" was partial-attribution noise (it counted only 6 of
+10 m1 draws). m1 is directionally better, not a quiet machine.
 
 ## 2. Machine-conditioned tail forensics (18 artifacts, zero new pulls)
 
