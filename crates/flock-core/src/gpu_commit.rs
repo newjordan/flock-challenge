@@ -14977,3 +14977,9 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
         imp::zc_loop_test_reset();
     }
 }
+//!
+//! NOTE (r872): auto-draw #21 of the frontier-exact tree, fired Sun Aug  9 02:48:35 AM UTC 2026Z
+//! after r871's verdict. Comment delta inside editablePaths per the dedup
+//! law (note-only deltas are deduped with no new submission). Tree remains
+//! byte-identical in executable bytes to the promoted 6ef409ce frontier.
+//!
