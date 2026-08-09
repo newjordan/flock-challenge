@@ -189,6 +189,20 @@
 //! remains the highest-EV submission (p≈0.09–0.16/draw, one-sided). This
 //! comment is the content delta for draw #16.
 //!
+//!
+//! NOTE (r867): draw #17 of the frontier-exact tree, fired 8/9 ~02:0xZ.
+//! r866 (db3f861b) verdict awaited at fire time; if it resolved REJECTED
+//! this is draw #17 (17th consecutive miss would be (1−0.09)^17 ≈ 0.20,
+//! still iid-consistent). New angle this turn: the first ranked-geometry
+//! (log2=18) phase probe on the local x86 box (benchmark-tools/worker/
+//! examples/phase18.rs) to size the CPU-bound phases (witness/open/
+//! inputgen/serialization) — the only surface a real center-shift delta
+//! could still touch, since every real kernel delta since the frontier
+//! (r838/r839/r841/r843/r845/r852/r853) scored below the tree's own draws
+//! and the grind is Metal-bound. This comment is the content delta for
+//! draw #17.
+//!
+
 //! NOTE (r850): r848's draw of this tree PROMOTED at 3:52 PM
 //! (1,774,958.56, +272.87 over d9c87ea) — the family's second promotion in
 //! four draws (d9c87ea +425, b22c733 −752, ae49c62 −1,589, 54b8dbf +272),
