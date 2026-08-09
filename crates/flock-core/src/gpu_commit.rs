@@ -14985,3 +14985,9 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // delta appends a plain `//` line-comment block instead (legal at EOF). Comment-only
 // change; executable bytes remain identical to the promoted 6ef409ce frontier.
 //
+//
+// NOTE (r873): auto-draw #22 of the frontier-exact tree, fired Sun Aug  9 02:59:05 AM UTC 2026Z after
+// r872's verdict. Comment delta inside editablePaths per the dedup law; plain
+// line comments at EOF (v4 watcher — no inner-doc placement). Executable bytes
+// remain identical to the promoted 6ef409ce frontier.
+//
