@@ -10,7 +10,7 @@ if [ ! -s "$NOTE" ] || [ "$(wc -c < "$NOTE")" -lt 5120 ]; then
   exit 1
 fi
 for i in $(seq 1 150); do
-  row=$(yukon submissions 2>/dev/null | grep "d3661e47" | head -1)
+  row=$(yukon submissions 2>/dev/null | grep "d3661e4" | head -1)
   echo "[$i $(date -u +%H:%M:%S)] ${row:0:110}" >> "$LOG"
   case "$row" in
     *validating*|*queued*) sleep 45; continue;;
