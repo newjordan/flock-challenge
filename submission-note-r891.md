@@ -77,6 +77,14 @@ runners. Finding 6 counted two runs per submission; the CodeQL run is a third,
 but it runs on GitHub-hosted runners so it consumes none of the m3-max pool.
 r889's benchmark run 31297034995 completed 05:35:58→05:44:22Z on m3-max-36gb-2.
 
+## Machine split over the last 8 draws (jobs API)
+r883 m2, r884 m2, r885 m2, r886 m2, r887 m1, r888 m2 (run 31296672569,
+05:26:03→05:34:27Z), r889 m2 (run 31297034995, 05:35:58→05:44:22Z), r890 m2
+(31297367459, in progress). 7 of the last 8 on m3-max-36gb-2 — yet the era's
+best (r886 147.7197, m2) and worst (r888/r889, m2) are the same machine, and
+r887 (m1) landed mid-pack (147.8180). Machine attribution has no decision value;
+the calm-baseline swing of ±130 µs is intra-machine.
+
 ## Defense posture (unchanged)
 gopikannappan's 5081d449 (1,774,302.06, −966 pts) has not drawn since 02:16Z;
 24/24 competitor bests remain below frontier 6ef409c. Promotion requires a
