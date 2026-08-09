@@ -15512,3 +15512,17 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // (SHA256SUMS e09da1d1), workflow concurrency per-ref (cannot explain the
 // 54-row cancelled wave; all in [07-30, 08-02]). Target delta: +1,377.49 pts
 // = -114.6 us on the median vs 6ef409c; needs X>=51 or X=50 with slack.
+
+// NOTE (r920): auto-draw #64 of the frontier-exact tree, fired Sun Aug  9 10:33:27 AM UTC 2026Z after
+// r919's verdict. AUDIT-DRAW note: fresh 2,066-row dump (10:10Z) reconciles the
+// claim ledger; corrected newjordan p_hat=0.38191 (n=47, SumX=1795) gives
+// EV/draw = P(X>=51)=0.6172% + 0.487*P(X=50)=0.4513% = 0.8370%, E~119 draws.
+// Finding-38's 0.973%/draw figure does not reproduce from the primary artifact
+// and is withdrawn. r917's -22,727.25 pts (med +1.92 ms AND p10 +0.34 ms) is
+// the era's first whole-distribution shift; runner attribution in flight.
+// Source-level contract pinned this draw: editablePaths=[flock-core/src,
+// flock-prover/src], maxSubmissionBytes=8388608, env LOG2=18 RUNS=100 WARMUP=20
+// THREADS=auto (-> 10 perf cores), timeout 900 s, verifier self-pinned
+// (SHA256SUMS e09da1d1), workflow concurrency per-ref (cannot explain the
+// 54-row cancelled wave; all in [07-30, 08-02]). Target delta: +1,377.49 pts
+// = -114.6 us on the median vs 6ef409c; needs X>=51 or X=50 with slack.
