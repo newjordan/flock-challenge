@@ -35,16 +35,16 @@ the raw density of trials within a few hundred us of T):
 ## NEW this arm: X=47 double in last 10 draws is a 1.2% iid event
 
 X=47 at 08:54 (r909) and 09:45 (r914) = 2 of the last 10 draws;
-P(>=2 in 10 | p=0.0176/draw) = 1.23% exact — notable but NOT a regime:
+P(>=2 in 10 | p=0.01604/draw) = 1.06% exact — notable but NOT a regime:
 runs test on the X>=45 flag over all 47 draws gives 8 runs vs E=8.3,
 z=-0.30 (n1=4, n0=43), and lag-1 autocorr of X = -0.068. Lead 24's
 "X=47 plateau" hypothesis (mode at T+95us, hard floor) has no temporal
 structure: the 4 X=47 draws are scattered at 05:06, 07:12, 08:54, 09:45
-with inter-arrivals 126, 102, 51 min. Poisson(0.81) P(>=4 in 47 draws)
-= 0.8% — the tail at exactly 47 is mildly fat (obs 4 vs exp 2.06) but
-with 0 draws at X>=48 the upper tail mass is NOT concentrated at 50+:
-P(X>=48)/draw = 2.88% under Binomial(100, 0.382), and 0 observed in 47
-draws (P(0) = 0.256 — consistent).
+with inter-arrivals 126, 102, 51 min. Poisson(0.754) P(>=4 in 47 draws)
+= 0.7% — the spike at exactly 47 is 5.3x expected (obs 4 vs exp 0.754)
+but with 0 draws at X>=48 the upper tail mass is NOT concentrated at
+50+: P(X>=48)/draw = 2.88% under Binomial(100, 0.38196), and 0 observed
+in 47 draws (P(0) = (1-0.0288)^47 = 0.253 — consistent).
 
 ## EV re-statement (unchanged, now density-verified)
 
