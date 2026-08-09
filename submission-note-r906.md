@@ -25,12 +25,13 @@ m1 (gajs) vs m2 (Mac) over the frontier-era artifacts on disk:
   >med+3ms 4.2 vs 5.3: tail form is machine-invariant. m1 is the FASTER
   machine, not the cleaner one; m1's worst ratio (r897 1.0247) is the
   era's worst overall.
-- Spearman(warmup-median, measured-median): m1 = 0.943 (n=6, Pearson
-  0.831) vs m2 = 0.301 (n=12, Pearson 0.416). Finding-13's family-wide
-  corr(wmed, med) = 0.5973 is an m1 phenomenon, not uniform carry-over.
-  m1 with wmed < 148.2 ms: 4/4 draws X >= 40; m1 with wmed >= 148.39:
-  0/2 (r897, r902). No pre-dispatch surface (warmup is inside the scored
-  run), but the m1 edge is now shown coherent across both phases.
+- Spearman(warmup-median, measured-median): m1 = 0.75 (n=7, with r904;
+  was 0.943 at n=6) vs m2 = 0.301 (n=12). Finding-13's family-wide
+  corr(wmed, med) = 0.5973 is an m1-leaning phenomenon, not uniform
+  carry-over. m1 with wmed < 148.2 ms: 3/4 draws X >= 40 (r904 X=37
+  with wmed 148.057 broke the run); m1 with wmed >= 148.39: 0/2 (r897,
+  r902). No pre-dispatch surface (warmup is inside the scored run), but
+  the m1 base-speed edge is coherent across both phases.
 - Dispatch runs test on g/M sequence: 10 runs vs 9.0 expected (sd 1.82,
   z +0.55) — runner selection is iid; no pattern to ride.
 
