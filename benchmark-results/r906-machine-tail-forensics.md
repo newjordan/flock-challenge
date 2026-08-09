@@ -56,18 +56,20 @@ story (leads 13/22) holds only at the top of the m1 median ranking (Spearman
   expected (sd 1.82, z≈+0.55) — iid, matching finding 21's trial-level
   whiteness.
 
-## 4. New statistic: warmup-median ranks the measured median on m1, not m2
+## 4. Warmup-median vs measured median: the m1 ordering was luck of n=6
 
-Spearman(warmup median, measured median) over the same 18 artifacts:
-**m1 = 0.943** (Pearson 0.831, n=6) vs **m2 = 0.301** (Pearson 0.416, n=12).
-Finding 13's family-wide corr(wmed, med) = 0.5973 is not uniform carry-over —
-it is an m1 phenomenon. Within m1, only one ordering inversion exists across
-all 6 draws (r893/r887 swap ranks 3/4), and the two worst m1 draws (r897
-wmed 148.394 → X=37, r902 wmed 148.490 → X=37) carry the two highest m1
-warmup medians. m1 with wmed < 148.2 ms is 4/4 draws at X ≥ 40 (the quiet
-cluster), m1 with wmed ≥ 148.39 is 0/2 (the loaded cluster) — the m1
-"7.4%/draw" EV is itself warmup-median-conditional, so a low wmed on m1 is a
-post-hoc confirmation, not a pre-dispatch gate (warmup runs inside the scored
-validation, unobservable live). No pre-dispatch actionable surface exists;
-this only sharpens the interpretation that m1's edge is machine base-speed
-state, coherent across both phases of the run.
+r904 (run 31302721143) resolved REJECTED 1,770,754.69 (-4,513.65) at 08:15Z
+on m1 (artifact runner.txt gajs-MacBook-Pro-108.local confirmed) with X=37,
+med 148.0408 ms, p10 146.9871, ratio 1.0206, wmed 148.057 ms, w1-w2 drift
++1.1 ms, runs z = -0.78. Its wmed (148.057) is the 2nd-lowest m1 warmup
+median of the era, yet its X=37 ties the m1 minimum — the pre-r904 claim
+"m1 with wmed < 148.2 is 4/4 at X >= 40" is now 3/4, and m1's
+Spearman(wmed, med) drops 0.943 -> 0.75 at n=7 (r899's X=47 vs r904's X=37
+had nearly identical wmeds, 148.086 vs 148.057 — 29 us apart, 10 X apart).
+The m1 base-speed edge survives (mean X 41.57 vs m2 37.00, perm p 0.046),
+but re-priced with r904: m1 p-hat 0.4157 -> P(X>=50) = 5.46%/draw (was
+7.4% at n=6), m2 p-hat 0.3700 -> 0.536%/draw; and 3 of m1's 7 draws are
+the X=37 loaded state — m1 is the faster machine, not a guaranteed quiet
+one. No pre-dispatch gate exists on any of this (warmup is inside the
+scored validation); the only action this changes is expectation-setting
+for r905, whose machine is unknowable until ~2 min after dispatch.
