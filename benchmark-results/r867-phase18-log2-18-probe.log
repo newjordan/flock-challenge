@@ -1,0 +1,478 @@
+   Compiling flock-core v0.1.0 (/home/frosty/eth/flock-challenge/crates/flock-core)
+warning: unused variable: `ranked_shape`
+   --> crates/flock-core/src/pcs.rs:309:5
+    |
+309 |     ranked_shape: bool,
+    |     ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_ranked_shape`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `out` is never read
+    --> crates/flock-core/src/zerocheck/multilinear.rs:1690:23
+     |
+1690 |         let mut out = [F128::ZERO; 8];
+     |                       ^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `odd_on_gpu`
+    --> crates/flock-core/src/zerocheck/multilinear.rs:1668:9
+     |
+1668 |     let odd_on_gpu = false;
+     |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_odd_on_gpu`
+
+warning: variable does not need to be mutable
+    --> crates/flock-core/src/zerocheck/multilinear.rs:1921:9
+     |
+1921 |     let mut fold_pair = |x_lo: usize, anchors: &mut [F128], deltas: &mut [u8]| {
+     |         ----^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pair_base`
+    --> crates/flock-core/src/zerocheck/multilinear.rs:2044:13
+     |
+2044 |         let pair_base = 2 * x_hi * out_chunk;
+     |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pair_base`
+
+warning: unused variable: `pair_base`
+    --> crates/flock-core/src/zerocheck/multilinear.rs:2224:13
+     |
+2224 |         let pair_base = 2 * x_hi * out_chunk;
+     |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pair_base`
+
+warning: value assigned to `outv` is never read
+    --> crates/flock-core/src/zerocheck/multilinear.rs:2225:24
+     |
+2225 |         let mut outv = [F128::ZERO; 8];
+     |                        ^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: function `gpu_metallib_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:265:15
+    |
+265 | pub(crate) fn gpu_metallib_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `gpu_zerocheck_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:279:15
+    |
+279 | pub(crate) fn gpu_zerocheck_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_zerocheck_debug` is never used
+   --> crates/flock-core/src/gpu_commit.rs:334:15
+    |
+334 | pub(crate) fn gpu_zerocheck_debug() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_lincheck_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:353:15
+    |
+353 | pub(crate) fn gpu_lincheck_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_lincheck_debug` is never used
+   --> crates/flock-core/src/gpu_commit.rs:360:15
+    |
+360 | pub(crate) fn gpu_lincheck_debug() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_zc_r2_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:416:15
+    |
+416 | pub(crate) fn gpu_zc_r2_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_zc_r2_debug` is never used
+   --> crates/flock-core/src/gpu_commit.rs:423:15
+    |
+423 | pub(crate) fn gpu_zc_r2_debug() -> bool {
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `zc_idle_fill_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:452:15
+    |
+452 | pub(crate) fn zc_idle_fill_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_zc_t3_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:479:15
+    |
+479 | pub(crate) fn gpu_zc_t3_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_zc_t3_debug` is never used
+   --> crates/flock-core/src/gpu_commit.rs:486:15
+    |
+486 | pub(crate) fn gpu_zc_t3_debug() -> bool {
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `gpu_zc_loop_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:495:15
+    |
+495 | pub(crate) fn gpu_zc_loop_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_zc_loop_debug` is never used
+   --> crates/flock-core/src/gpu_commit.rs:502:15
+    |
+502 | pub(crate) fn gpu_zc_loop_debug() -> bool {
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: function `warmup_latch_cache_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:519:15
+    |
+519 | pub(crate) fn warmup_latch_cache_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `cache_dir_fallback_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:547:15
+    |
+547 | pub(crate) fn cache_dir_fallback_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `static_warmup_latch_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:583:15
+    |
+583 | pub(crate) fn static_warmup_latch_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `cache_dir_candidates` is never used
+   --> crates/flock-core/src/gpu_commit.rs:592:15
+    |
+592 | pub(crate) fn cache_dir_candidates(args: &[String]) -> Vec<std::path::PathBuf> {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `shared_cache_dir` is never used
+   --> crates/flock-core/src/gpu_commit.rs:658:15
+    |
+658 | pub(crate) fn shared_cache_dir() -> &'static std::path::Path {
+    |               ^^^^^^^^^^^^^^^^
+
+warning: function `gpu_recursive_merkle_value_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:719:4
+    |
+719 | fn gpu_recursive_merkle_value_enabled(value: Option<&std::ffi::OsStr>) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_recursive_merkle_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:723:15
+    |
+723 | pub(crate) fn gpu_recursive_merkle_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_keepwarm_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:762:15
+    |
+762 | pub(crate) fn gpu_keepwarm_enabled() -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_from_z_zero_root_value_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:802:4
+    |
+802 | fn gpu_from_z_zero_root_value_enabled(value: Option<&std::ffi::OsStr>) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_from_z_zero_root_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:806:4
+    |
+806 | fn gpu_from_z_zero_root_enabled() -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `select_gpu_from_z_zero_root` is never used
+   --> crates/flock-core/src/gpu_commit.rs:813:4
+    |
+813 | fn select_gpu_from_z_zero_root(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_from_z_zero_root_selected` is never used
+   --> crates/flock-core/src/gpu_commit.rs:825:4
+    |
+825 | fn gpu_from_z_zero_root_selected(log_d: usize) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_z_pin_value_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:916:4
+    |
+916 | fn gpu_z_pin_value_enabled(value: Option<&std::ffi::OsStr>) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_z_pin_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:920:4
+    |
+920 | fn gpu_z_pin_enabled() -> bool {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_parent3_value_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:934:4
+    |
+934 | fn gpu_parent3_value_enabled(value: Option<&std::ffi::OsStr>) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_parent3_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:938:4
+    |
+938 | fn gpu_parent3_enabled() -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `select_gpu_parent3` is never used
+   --> crates/flock-core/src/gpu_commit.rs:943:4
+    |
+943 | fn select_gpu_parent3(n_leaves_total: usize, enabled: bool) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_leaf_parent3_value_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:947:4
+    |
+947 | fn gpu_leaf_parent3_value_enabled(value: Option<&std::ffi::OsStr>) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_leaf_parent3_enabled` is never used
+   --> crates/flock-core/src/gpu_commit.rs:951:4
+    |
+951 | fn gpu_leaf_parent3_enabled() -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `select_gpu_leaf_parent3` is never used
+   --> crates/flock-core/src/gpu_commit.rs:959:4
+    |
+959 | fn select_gpu_leaf_parent3(pso_ok: bool) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_leaf_vec4_value_enabled` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1001:4
+     |
+1001 | fn gpu_leaf_vec4_value_enabled(value: Option<&std::ffi::OsStr>) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_leaf_vec4_enabled` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1005:15
+     |
+1005 | pub(crate) fn gpu_leaf_vec4_enabled() -> bool {
+     |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `pass_tune_enabled` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1163:15
+     |
+1163 | pub(crate) fn pass_tune_enabled() -> bool {
+     |               ^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_mixed_final_enabled` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1182:15
+     |
+1182 | pub(crate) fn gpu_mixed_final_enabled() -> bool {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `LATCH_MARGIN` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1189:7
+     |
+1189 | const LATCH_MARGIN: f64 = 1.10;
+     |       ^^^^^^^^^^^^
+
+warning: function `latch_measure_fix_value_enabled` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1201:4
+     |
+1201 | fn latch_measure_fix_value_enabled(value: Option<&std::ffi::OsStr>) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `latch_measure_fix_enabled` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1205:4
+     |
+1205 | fn latch_measure_fix_enabled() -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `is_ranked_gpu_shape` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1232:4
+     |
+1232 | fn is_ranked_gpu_shape(params: &crate::pcs::commit::PcsParams) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `RANKED_EXACT_TUNE_SATISFIED` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1442:7
+     |
+1442 | const RANKED_EXACT_TUNE_SATISFIED: u8 = 2;
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `satisfy_ranked_exact_tune_in` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1461:4
+     |
+1461 | fn satisfy_ranked_exact_tune_in(state: &std::sync::atomic::AtomicU8) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `satisfy_ranked_exact_contention_tune` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1490:4
+     |
+1490 | fn satisfy_ranked_exact_contention_tune() {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `claim_ranked_exact_contention_tune` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1494:4
+     |
+1494 | fn claim_ranked_exact_contention_tune() -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_commit_enabled` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1548:15
+     |
+1548 | pub(crate) fn gpu_commit_enabled() -> bool {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `flat_twiddle_table` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1567:15
+     |
+1567 | pub(crate) fn flat_twiddle_table(ntt: &AdditiveNttF128, log_d: usize) -> Vec<F128> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `plan_passes` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1586:15
+     |
+1586 | pub(crate) fn plan_passes(log_d: usize, start_layer: usize) -> Vec<(usize, usize)> {
+     |               ^^^^^^^^^^^
+
+warning: function `max_twiddle_bits` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1600:15
+     |
+1600 | pub(crate) fn max_twiddle_bits(log_d: usize, layer: usize) -> u32 {
+     |               ^^^^^^^^^^^^^^^^
+
+warning: function `pass5_mixed_ok` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1615:15
+     |
+1615 | pub(crate) fn pass5_mixed_ok(log_d: usize, l: usize, f: usize) -> bool {
+     |               ^^^^^^^^^^^^^^
+
+warning: function `select_gpu_mixed_final` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1623:15
+     |
+1623 | pub(crate) fn select_gpu_mixed_final(
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_mixed_final_selected` is never used
+    --> crates/flock-core/src/gpu_commit.rs:1634:4
+     |
+1634 | fn gpu_mixed_final_selected(log_d: usize, l: usize, f: usize) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_ntt_interleaved_from_layer` is never used
+     --> crates/flock-core/src/gpu_commit.rs:12636:19
+      |
+12636 |     pub(crate) fn gpu_ntt_interleaved_from_layer(
+      |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gpu_merkle_tree_blake3` is never used
+     --> crates/flock-core/src/gpu_commit.rs:12645:19
+      |
+12645 |     pub(crate) fn gpu_merkle_tree_blake3(
+      |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `precomputed_twiddle_table`, `forward_transform_interleaved_block_range`, and `forward_transform_interleaved_ranked_block_range_and_then` are never used
+   --> crates/flock-core/src/ntt/additive_ntt_f128.rs:410:19
+    |
+380 | impl AdditiveNttF128 {
+    | -------------------- methods in this implementation
+...
+410 |     pub(crate) fn precomputed_twiddle_table(&self) -> Option<&[F128]> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+797 |     pub(crate) fn forward_transform_interleaved_block_range(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+920 |     pub(crate) fn forward_transform_interleaved_ranked_block_range_and_then<F>(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `use_ranked_open_lookahead_neon` is never used
+   --> crates/flock-core/src/pcs.rs:281:4
+    |
+281 | fn use_ranked_open_lookahead_neon(ranked_shape: bool, len: usize) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `f128_range_overlaps_pin` is never used
+   --> crates/flock-core/src/scratch.rs:242:15
+    |
+242 | pub(crate) fn f128_range_overlaps_pin(addr: usize, len_bytes: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `pin2_f128_allocation` is never used
+   --> crates/flock-core/src/scratch.rs:308:15
+    |
+308 | pub(crate) fn pin2_f128_allocation(buffer: &[F128]) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `pin_f128_allocation` is never used
+   --> crates/flock-core/src/scratch.rs:338:15
+    |
+338 | pub(crate) fn pin_f128_allocation(buffer: &[F128]) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `unpin_f128_allocation` is never used
+   --> crates/flock-core/src/scratch.rs:364:15
+    |
+364 | pub(crate) fn unpin_f128_allocation(addr: usize, len: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `LARGE_TAIL_EQ_N_HI` is never used
+   --> crates/flock-core/src/zerocheck/multilinear.rs:246:7
+    |
+246 | const LARGE_TAIL_EQ_N_HI: usize = 11;
+    |       ^^^^^^^^^^^^^^^^^^
+
+warning: constant `LARGE_TAIL_EQ_MIN_HALF` is never used
+   --> crates/flock-core/src/zerocheck/multilinear.rs:247:7
+    |
+247 | const LARGE_TAIL_EQ_MIN_HALF: usize = 1 << 22;
+    |       ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `accumulate_c_fold4_q_banks_scalar` is never used
+   --> crates/flock-core/src/zerocheck/univariate_skip_optimized.rs:459:4
+    |
+459 | fn accumulate_c_fold4_q_banks_scalar(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `stage_c_prelude_for_tail_fill` is never used
+    --> crates/flock-core/src/zerocheck/univariate_skip_optimized.rs:1853:15
+     |
+1853 | pub(crate) fn stage_c_prelude_for_tail_fill(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling flock-prover v0.1.0 (/home/frosty/eth/flock-challenge/crates/flock-prover)
+warning: function `select_deferred_ranked_lincheck_stripe` is never used
+    --> crates/flock-prover/src/r1cs_hashes/blake3.rs:2921:4
+     |
+2921 | fn select_deferred_ranked_lincheck_stripe(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `use_deferred_ranked_lincheck_stripe` is never used
+    --> crates/flock-prover/src/r1cs_hashes/blake3.rs:2941:4
+     |
+2941 | fn use_deferred_ranked_lincheck_stripe(n_blocks_log: usize, pcs_params: &PcsParams) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `drain_witgen_slabs` is never used
+   --> crates/flock-prover/src/r1cs_hashes/common.rs:447:15
+    |
+447 | pub(crate) fn drain_witgen_slabs<F>(n_slabs: usize, f: &F)
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `spec_gen_init` is never used
+   --> crates/flock-prover/src/seed_pipe.rs:328:15
+    |
+328 | pub(crate) fn spec_gen_init(blocks: &[Compression]) -> Option<u64> {
+    |               ^^^^^^^^^^^^^
+
+warning: `flock-core` (lib) generated 70 warnings (run `cargo fix --lib -p flock-core` to apply 5 suggestions)
+warning: `flock-prover` (lib) generated 4 warnings
+   Compiling flock-benchmark-worker v0.1.0 (/home/frosty/eth/flock-challenge/benchmark-tools/worker)
+    Finished `release` profile [optimized] target(s) in 9.11s
+     Running `/home/frosty/eth/flock-challenge/target/release/examples/phase18 18`
+seed=0x123456789abcdef0 wall=2292.863ms witness=513.242 commit=389.403 zerocheck=1159.234 lincheck=17.849 open=210.404
+seed=0x0fedcba987654321 wall=2351.695ms witness=687.942 commit=409.784 zerocheck=1019.995 lincheck=19.220 open=212.347
+EXIT=0
