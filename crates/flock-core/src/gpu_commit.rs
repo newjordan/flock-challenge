@@ -15353,3 +15353,15 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // invariant (ratio 1.0205/1.0223, bursts 22.5/24.3), base-speed gap 58 us on
 // p10; Spearman(wmed,med) m1=0.75 vs m2=0.301; dispatch iid (runs z +0.55).
 //
+
+// NOTE (r908): auto-draw #56 of the frontier-exact tree, fired Sun Aug  9 08:44:57 AM UTC 2026Z after
+// r907's verdict. r907 (acc0b63) validating at fire time; r906 (c89f6c1)
+// REJECTED 1,771,929.42 (-3,338.92 pts, m2), X=39, med 147.943 ms (+278.2 us),
+// p10 146.876 ms. Frontier
+// 6ef409c holds 1,775,268.34 (med 147.664437); 39 post-frontier scored draws,
+// 0 promotions. Board-complete X census: only X=50 in history is the frontier;
+// accepted rows are 89% X=0 weak-baseline; rejected max X=48. Runner dispatch
+// over 16 runs is iid (runs z +1.12) — no round-robin, no least-loaded, so
+// machine steering is impossible. welttowelt's draw identified via runner
+// layer (run 31301334842, m2, 753 s vs our 503 s).
+//
