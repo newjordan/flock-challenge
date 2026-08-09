@@ -110,3 +110,12 @@ draw since 08-08T21:04Z (gopikannappan, idle 6 h 10 m since 02:16Z,
 holds 1,774,302.06; georgwiese idle ~33 h; RealAdii idle ~32.5 h).
 Standings unchanged; the field has drawn exactly once (weakly) in the
 6.1 h since the frontier promoted.
+
+## 7. Proof-size surface: checked and dead (0.3% spread, negligible slope)
+
+metrics.proof_bytes over the 19 scored artifacts (frontier + 18):
+range 439,183-440,495 bytes (0.30% spread), corr(proof_bytes, median)
+= +0.487 but slope = 0.263 us/KB — the full 1,312-byte spread is worth
+~0.35 us of the ~570 us median spread. Proof serialization/write/verify
+is ~116 us of the 148 ms trial, seed-dependent (same tree, 19 draws),
+and far below the 1,000 us bar of a state shift. Not a lever.
