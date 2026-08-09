@@ -15118,3 +15118,18 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // real promotions. Warmup is a scale covariate, not a per-draw gate. Drought is
 // over: 2 of last 5 draws in-band. Draw rate remains the only controllable lever.
 //
+//
+// NOTE (r889): auto-draw #38 of the frontier-exact tree, fired Sun Aug  9 05:35:36 AM UTC 2026Z after
+// r888's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664437 — global minimum of 2,035 rows).
+// r887 (60cc3e6, m1) resolved REJECTED 1,773,423.83 (-1,844.51, -0.36%), med
+// 147.8180 ms (+154.6 us), p10 146.977 — 4th in-band draw of the last 5 (r883
+// 147.8033, r884 147.7971, r886 147.7197, r887 147.8180 vs band edge 147.8337).
+// Band has shifted down ~150 us off the frontier threshold; promotion still
+// requires a platform-record draw (frontier = global min). Runner split last 6:
+// 3 m2 / 3 m1 with in-band medians on BOTH machines — machine attribution has
+// zero decision value (availability-based assignment, no edge either way).
+// Warmup gate dead at board scale: 0/10..0/22 at 4 thresholds, corr(skew)=0.097,
+// 86/218 promotions would have been skipped. Draw rate is the only lever; serial
+// cadence at the 1-in-flight cap continues.
+//
