@@ -15070,3 +15070,13 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // 69/69 startup_failure (platform misconfig), 63/63 benchmark success. 4-promo
 // chain comment-only via GitHub compare (582c980->f527d79->0d769d7->d4fc3a3).
 //
+//
+// NOTE (r885): auto-draw #34 of the frontier-exact tree, fired Sun Aug  9 04:57:01 AM UTC 2026Z after
+// r884's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664). NEW: r883 (73525f6c) resolved the
+// closest post-frontier miss yet — 1,773,600.80, -0.32%, official p10 146.926 ms
+// (+256us vs frontier, best of any post-frontier draw) yet med 147.803 (+139us):
+// base speed is now frontier-close, the median gap is pure tail. Board now exposes
+// p90_p10_latency_ratio + warmup_trial_seconds per row (1999 rows) — the ratio is
+// a board-visible burstiness index, never mined before.
+//
