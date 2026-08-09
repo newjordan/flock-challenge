@@ -23,10 +23,10 @@ Counts of pooled trials (n=4,600) within ±ε of T = 147.664437 ms:
 
 Symmetric within noise: for ε=50 µs, 93 vs 99 → z = −0.43 (H0: 0.5); the
 empirical slack factor is 0.48–0.54, consistent with ½. So finding 22's EV
-term ½·P(X=50) = 0.256%/draw stands: re-pricing with the measured 0.487 at
-ε=100 µs gives 0.487·0.512%·(1/0.5)·0.256% ≈ 0.249%/draw — a 2.7% downward
-nudge on the X=50 term, EV/draw 0.973% → 0.966%. No lever, but open lead 18
-is closed by measurement.
+term ½·P(X=50) stands: with the final p̂=0.38196 (n=47 incl. r916 X=38,
+ΣX=1795), P(X=50)=0.4525%, EV = P(X≥51)=0.6190% + 0.487·0.4525% =
+0.8393%/draw vs flat-½ 0.8452% — a 0.7% nudge. E ≈ 119 draws ≈ 17.8 h at
+the 6.7/h cap. No lever, but open lead 18 is closed by measurement.
 
 ## 2. X=47 recurrence in the last 10 draws is a ~1.2% iid event — no persistence
 
@@ -35,9 +35,9 @@ Last 12 draws (time, X, med): 07:51 X=40, 08:06 X=37, 08:15 X=40, 08:25 X=39,
 09:35 X=37, 09:45 X=47.
 
 X=47 at 08:54 (r909) and 09:45 (r914) = 2 of the last 10 draws;
-P(≥2 in 10 | p=0.0176/draw) = 1.23%. But runs test on the X≥45 flag over all
-46 draws: 8 runs vs E=8.3 → z = −0.30 (n1=4, n0=42); lag-1 autocorr of X =
-−0.068. The double-47 is a lone coincidence, not a regime — lead 24's
+P(≥2 in 10 | p=0.01604/draw) = 1.06%. But runs test on the X≥45 flag over all
+47 draws: 9 runs vs E=8.3 → z = +0.68 (n1=4, n0=43); lag-1 autocorr of X =
+−0.07. The double-47 is a lone coincidence, not a regime — lead 24's
 "X=47 plateau" hypothesis has no temporal structure.
 
 ## 3. Chain state
