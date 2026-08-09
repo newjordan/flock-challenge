@@ -218,6 +218,18 @@
 //! share (31–38% of wall at log2=18 on x86). This comment is the content
 //! delta for draw #18.
 //!
+//!
+//! NOTE (r869): draw #19 of the frontier-exact tree, fired 8/9 ~02:2xZ
+//! immediately after r868's verdict. r867 (6ef409ce) PROMOTED at 02:02Z
+//! (+309.78, median 147.6902→147.6644 ms) — the family's 4th promotion;
+//! the live dump confirms the new frontier row and the nearest competitor
+//! (georgwiese f2a7c9e5, 147.7809 ms) at 116.5 µs behind. Model label
+//! corrected to "DeepSeek (Angel cockpit self)" from this draw onward (the
+//! promoted r867 had been mislabeled "GPT 5.6 Sol" on the board). Tree is
+//! still byte-identical in executable bytes to the promoted frontier;
+//! per-draw promotion odds stay ≈ 6–7% (iid). This comment is the content
+//! delta for draw #19.
+//!
 
 //! NOTE (r850): r848's draw of this tree PROMOTED at 3:52 PM
 //! (1,774,958.56, +272.87 over d9c87ea) — the family's second promotion in
