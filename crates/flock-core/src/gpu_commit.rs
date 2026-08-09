@@ -15365,3 +15365,15 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // machine steering is impossible. welttowelt's draw identified via runner
 // layer (run 31301334842, m2, 753 s vs our 503 s).
 //
+
+// NOTE (r909): auto-draw #56 of the frontier-exact tree, fired Sun Aug  9 08:54:50 AM UTC 2026Z after
+// r908's verdict. r908 (e0e5480) validating at fire time; r907 (acc0b63)
+// REJECTED 1,772,266.59 (-3,001.75 pts), p10 147.077 ms, commit 1e26dcb —
+// 41st post-frontier miss. Frontier
+// 6ef409c holds 1,775,268.34 (med 147.664437); 40 post-frontier scored draws,
+// 0 promotions. Board-complete X census: only X=50 in history is the frontier;
+// accepted rows are 89% X=0 weak-baseline; rejected max X=48. Runner dispatch
+// over 16 runs is iid (runs z +1.12) — no round-robin, no least-loaded, so
+// machine steering is impossible. welttowelt's draw identified via runner
+// layer (run 31301334842, m2, 753 s vs our 503 s).
+//
