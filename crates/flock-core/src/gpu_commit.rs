@@ -15430,3 +15430,12 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // d9c87ea3 1,774,686 -> 54b8dbfb 1,774,959 -> 6ef409ce 1,775,268 (frontier,
 // med 147.664437 = T). Per-draw EV to beat T stays ~0.94%.
 //
+
+// NOTE (r915): SAME-SOLVER CONCURRENCY PROBE, fired Sun Aug  9 09:43:58 AM UTC 2026Z while r913
+// (a991ac10) was still validating. Pre-registered in submission-note-r915.md:
+// if this row enters 'validating' before r913's verdict (~09:44:21Z), the
+// platform runs same-solver validations in parallel and the serial chain
+// left ~50% volume on the table (cadence ~6.7/h -> ~13/h). If it stays
+// queued/pending until r913 resolves, the 1-in-flight cap is a platform law.
+// If submit errors, the error string is the first documented observation.
+//
