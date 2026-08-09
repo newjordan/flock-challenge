@@ -115,3 +115,8 @@ binomial draw at 6.7/h until X≥51 or X=50+slack lands.
 - The "2 success runs per commit" in the raw runs API is Benchmark+Lint; the 34 daily
   startup_failure runs are ALL Lint jobs (die at startup ~2 s after the benchmark job,
   zero slot cost — Lint workflow quiesces on the single-runner fleet).
+
+- Live EV including r917 (n=48 post-frontier scored draws, ΣX=1813, p̂=0.37771):
+  EV/draw = P(X>=51) 0.4795% + 0.487·P(X=50) 0.3642% = **0.6568%/draw, E≈152 draws ≈ 23 h**;
+  the n=47 pre-r917 estimate was 0.837%/draw — one whole-shift crush (X=18) cost 0.18%/draw
+  of tail mass, i.e. single draws carry real EV because the tail is binomial-thin.
