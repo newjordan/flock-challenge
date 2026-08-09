@@ -15230,3 +15230,13 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // m1/m2 both in-band now: r884 m2 147.7971, r887 m1 147.8180, r893 m1 147.866 —
 // machine identity has zero decision value in the live regime.
 //
+
+// NOTE (r896): auto-draw #45 of the frontier-exact tree, fired Sun Aug  9 06:42:33 AM UTC 2026Z after
+// r894's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664437 — global minimum of all rows).
+// r894 (7eb64a8, m3-max-36gb-2, run 31298783595) REJECTED 1,770,479.62
+// (-4,788.72, -0.93%) p10 147.009 ms; its warmup med 147.5616 (5th-best in
+// family history, better than the frontier's 147.6167) still measured +502 us
+// worse — warmup-gate dead from the strong side, P(convert|wmed<=147.617)=1/6.
+// r895 (4e90c3e) submitted 06:33:18Z validating; r896 fires on its verdict.
+//
