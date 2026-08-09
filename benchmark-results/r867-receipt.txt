@@ -1,3 +1,6 @@
 r867 submitted: 6ef409ce-de62-4a9a-a7ec-9ebc9e5fe04e, validating, note 6.3 KiB
 queued 2026-08-09T02:02:10Z
 r866 verdict: REJECTED 1,771,185.15 (-3773.41, -0.73%), 17th consecutive post-frontier miss, iid-consistent ((1-0.09)^17 ~ 0.20)
+first r867 submit attempt at 01:57:48Z while r866 still validating -> API conflict:
+{"error":{"code":"conflict","message":"account already has 1 submission(s) in flight for this benchmark (limit 1)"}}
+=> hard in-flight cap of 1/submission/benchmark; cadence bound by the ~10-min serial slot
