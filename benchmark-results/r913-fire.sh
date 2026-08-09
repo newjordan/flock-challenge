@@ -14,7 +14,7 @@ fi
 # --- phase 1: wait for r912 to submit (find its UUID in the newest r912 watcher log) ---
 PID=""
 for i in $(seq 1 30); do
-  wlog=$(ls -t benchmark-results/r911-watcher-*.log 2>/dev/null | head -1)
+  wlog=$(ls -t benchmark-results/r912-watcher-*.log 2>/dev/null | head -1)
   if [ -n "$wlog" ]; then
     PID=$(sed -r 's/\x1B\[[0-9;]*[mK]//g' "$wlog" | grep -oE 'submission[[:space:]]+[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | tail -1 | awk '{print $2}')
     [ -n "$PID" ] && break
