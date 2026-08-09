@@ -15399,3 +15399,18 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // regime falsified at n=74 (00-06Z meanX 37.70 vs 07-23Z 38.19). Frontier
 // 6ef409c holds 1,775,268.34 (med 147.664437, X=50).
 //
+
+// NOTE (r912): auto-draw #58 of the frontier-exact tree, fired Sun Aug  9 09:24:16 AM UTC 2026Z after
+// r911's verdict. r910 (f552148) REJECTED 1,771,892.74 (-3,375.60 pts), r911
+// (dddce8d) validating at arm time. RejectionReason census on all 2,059 rows:
+// 1,761 exact "score did not improve current best"; the 218 accepted rows
+// carry NO rejectionReason (score=improved implies accepted, monotone chain);
+// 54 cancelled rows ALL pre-08-02T22:38Z (channel dead); 24 failure rows
+// newest 08-06T20:08Z (channel alive until 3 days ago, 15 of 24 ours; slot
+// cost 55-726 s). gopikannappan X-profile risk model: 10 draws in 33 h,
+// p_hat = 0.3283 (SigmaX 394/1200) -> per-draw EV 0.0205% vs our 0.7557%
+// (37x), per-day 0.15% vs our 70.4% at 160.6 draws/day; their best-ever
+// X=47 (02:16Z) still below the frontier's X=50. Validation-slot constancy:
+// 40 own-draw intervals mean/median 538 s, range 532-541 s; the era's only
+// unlogged stall is r903->r904 (08:00:01 -> 08:06:13Z, no r904 watcher log).
+//
