@@ -19,9 +19,11 @@ r887 60cc3e6 X=41 ✓, r899 (07:12 draw) X=47 ✓.
 - rejected (n=1,757): max X=48 (newjordan 4684ef1, 08-08T18:27Z, med 147.732 ms —
   +67.6 µs off T, better than gopikannappan's 147.7449 best); X=47 rejected ×3
   (r886 05:06Z, r899 07:12Z, gopikannappan 02:16Z), X=46 ×1, X=45 ×1.
-- Post-frontier era (≥02:02:08Z, n=38 scored): X ∈ [28,47], quiet state (X≥40) =
-  17/38 = 44.7% (consistent with the 11/20 = 55% artifact estimate, n small).
-  Gap check: no X=38 post-frontier; single X=39 at 07:41Z (draw r903 147.936 ms).
+- Post-frontier era (≥02:02:08Z, n=39 scored incl. gopikannappan X=47, welttowelt
+  X=0): newjordan n=37, X ∈ [28,47], ΣX=1397 → p̂=0.3776 → P(X≥50)=0.837%/draw
+  exact; quiet state (X≥40) = 17/37 = 45.9% (consistent with the 11/20 = 55%
+  artifact estimate, n small). Gap check: no X=38 post-frontier; X=39 only at
+  07:41Z (draw 147.936 ms) and r906 (08:34Z, m2).
 - promotionStatus: 'promoted' on 218 rows, None elsewhere; promotionReason is
   **None on all 2,055 rows** — the reason-code dimension is an unpopulated dead field,
   nothing beyond the monotone flag is published.

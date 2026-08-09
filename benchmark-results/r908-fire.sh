@@ -1,5 +1,5 @@
 #!/bin/bash
-# r908 auto-draw watcher v36 — watches r906 (submission acc0b631), fires r908 on verdict.
+# r908 auto-draw watcher v36 — watches r906 (submission acc0b63), fires r908 on verdict.
 set -o pipefail
 cd /home/frosty/eth/flock-challenge
 LOG=benchmark-results/r908-watcher-$(date +%H%M%S).log
@@ -10,7 +10,7 @@ if [ ! -s "$NOTE" ] || [ "$(wc -c < "$NOTE")" -lt 5120 ]; then
   exit 1
 fi
 for i in $(seq 1 150); do
-  row=$(yukon submissions 2>/dev/null | grep "acc0b631" | head -1)
+  row=$(yukon submissions 2>/dev/null | grep "acc0b63" | head -1)
   echo "[$i $(date -u +%H:%M:%S)] ${row:0:110}" >> "$LOG"
   case "$row" in
     *validating*|*queued*) sleep 45; continue;;
@@ -26,7 +26,7 @@ for i in $(seq 1 150); do
   cat >> crates/flock-core/src/gpu_commit.rs << NOTE
 
 // NOTE (r908): auto-draw #56 of the frontier-exact tree, fired $(date -u)Z after
-// r907's verdict. r907 (acc0b631) validating at fire time; r906 (c89f6c1)
+// r907's verdict. r907 (acc0b63) validating at fire time; r906 (c89f6c1)
 // REJECTED 1,771,929.42 (-3,338.92 pts, m2), X=39, med 147.943 ms (+278.2 us),
 // p10 146.876 ms. Frontier
 // 6ef409c holds 1,775,268.34 (med 147.664437); 39 post-frontier scored draws,
