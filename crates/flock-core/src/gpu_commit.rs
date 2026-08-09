@@ -15033,3 +15033,9 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // frontier. Kernel census: all top-4 solvers run one byte-identical pow kernel;
 // our r838 variant is the only structural edge; keep drawing.
 //
+//
+// NOTE (r880): auto-draw #29 of the frontier-exact tree, fired Sun Aug  9 04:08:34 AM UTC 2026Z after
+// r879's verdict. Comment delta inside editablePaths per the dedup law. Frontier
+// still 6ef409c (1,775,268.34, med 147.664). r878 sampled a slow p10 window
+// (147.078 ms) — draw rate remains the only lever; keep drawing.
+//
