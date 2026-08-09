@@ -15377,3 +15377,13 @@ DEF_PROBE(probe_g4_t8_p0,    8u,  0u,   tsel & 7u)
 // machine steering is impossible. welttowelt's draw identified via runner
 // layer (run 31301334842, m2, 753 s vs our 503 s).
 //
+
+// NOTE (r910): auto-draw #57 of the frontier-exact tree, fired Sun Aug  9 09:04:52 AM UTC 2026Z after
+// r909's verdict. r908 (e0e5480) REJECTED 1,769,389.42 (-5,878.92 pts, -1.14%),
+// med 148.1551 ms, p10 146.938 ms, X=38 — the FIRST post-frontier draw in the
+// previously-empty X=38 slot, closing the discrete-bimodal-gap hypothesis
+// (post-frontier X now contiguous 28-44 except 45/46). Frontier 6ef409c holds
+// 1,775,268.34 (med 147.664437, X=50). 41 post-frontier scored draws, 0
+// promotions. Updated p_hat 0.37775 over n=40 -> 0.846%/draw exact, E~118
+// draws (~20 h). gopikannappan idle 6.7 h at 1,774,302.06 (needs 80.4 us).
+//
