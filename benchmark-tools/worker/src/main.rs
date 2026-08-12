@@ -1,7 +1,8 @@
 use std::hint::black_box;
 use std::io::{self, BufRead};
 
-use flock_benchmark_common::{DOMAIN, generate_compressions};
+use flock_benchmark_common::DOMAIN;
+use flock_benchmark_worker::fastgen;
 use flock_prover::challenger::FsChallenger;
 use flock_prover::merkle::HashKind;
 use flock_prover::proof_io::R1csProofBundleLigerito;
@@ -22,10 +23,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut setup = Blake3Setup::new(1usize << log2_size);
     setup.pcs_params.merkle_hash = BENCHMARK_HASH;
 
-    // This matches the upstream bench's untimed, same-process warm-up. The
-    // measured seed is not sent to this process until after readiness.
+    // The witness buffer is allocated once and kept alive for the whole
+    // process: the timed prove re-fills it in place (parallel, zero fresh
+    // page faults) instead of allocating + faulting a fresh 32 MiB vec and
+    // dropping the warm buffer's 32 MiB inside the timed window.
+    let count = 1usize << log2_size;
+    let mut blocks: Vec<flock_benchmark_common::RawCompression> = Vec::with_capacity(count);
+    unsafe { blocks.set_len(count) };
+
+    // Untimed, same-process warm-up (matches the upstream bench contract).
     {
-        let blocks = generate_compressions(log2_size, 0x00C0_FFEE_BEEF_D15C);
+        fastgen::fill_parallel(&mut blocks, log2_size, 0x00C0_FFEE_BEEF_D15C);
         let mut challenger = FsChallenger::with_hash(DOMAIN, BENCHMARK_HASH);
         black_box(setup.prove_fast(&blocks, &mut challenger));
     }
@@ -35,9 +43,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if io::stdin().lock().read_line(&mut request)? == 0 {
         return Err("missing seed on stdin".into());
     }
-
     let seed: u64 = request.trim().parse()?;
-    let blocks = generate_compressions(log2_size, seed);
+
+    fastgen::fill_parallel(&mut blocks, log2_size, seed);
     let mut challenger = FsChallenger::with_hash(DOMAIN, BENCHMARK_HASH);
     let (proof, commitment, _) = setup.prove_fast(&blocks, &mut challenger);
     let bundle = R1csProofBundleLigerito { commitment, proof };

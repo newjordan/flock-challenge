@@ -7,4 +7,4 @@ publish = false
 [dependencies]
 flock-benchmark-common = { path = "../common" }
 flock-prover = { path = "../../crates/flock-prover" }
-
+rayon = "1"

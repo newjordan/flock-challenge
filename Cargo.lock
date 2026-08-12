@@ -171,6 +171,7 @@ version = "0.1.0"
 dependencies = [
  "flock-benchmark-common",
  "flock-prover",
+ "rayon",
 ]
 
 [[package]]
