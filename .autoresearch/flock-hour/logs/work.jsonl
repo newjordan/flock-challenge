@@ -1,0 +1,2 @@
+{"ts":"2026-08-12T11:52:12-05:00","source":"root","level":"info","event":"repo_contract_read","detail":"Ranked score is 262144 / median seconds across 100 measured proofs on M3 Max; editable paths are flock-core/src and flock-prover/src."}
+{"ts":"2026-08-12T12:41:30-05:00","source":"root","level":"info","event":"four_ticket_pipeline","detail":"Two control redraws and two separately scoped deferred-reduction code candidates submitted; high-traffic packing, in-place round2, extra GPU shares, and publish-tail families closed by exact invariants/history."}

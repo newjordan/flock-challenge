@@ -1,0 +1,12 @@
+{
+  "directions": [
+    {
+      "id": "frontier_resample_r1075",
+      "class": "measurement_resample",
+      "base": "24451e0",
+      "submission": "4e9a2c4e-b427-49c7-afba-46a69696d283",
+      "status": "validating",
+      "hypothesis": "Same runtime tree has documented 389 us run-median spread; an independent draw can improve the promoted bar while code work proceeds."
+    }
+  ]
+}

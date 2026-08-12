@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-08-12T11:52:12-05:00",
+  "deadline": "2026-08-12T12:52:12-05:00",
+  "last_seen": "2026-08-12T12:59:50-05:00",
+  "finished_at": "2026-08-12T12:59:50-05:00",
+  "phase": "complete",
+  "baseline_score": 1833343.63381557,
+  "best_score": 1833343.63381557,
+  "best_submission": "20d51b5e-369c-4602-9010-83a19bf96a24",
+  "active_submissions": [],
+  "terminal_submissions": [
+    {"id":"4e9a2c4e-b427-49c7-afba-46a69696d283","status":"rejected","score":1826650.61676564},
+    {"id":"e1894286-26f3-499b-ac13-ad4247ddf520","status":"rejected","score":1831399.72498265},
+    {"id":"f927e4a2-d055-45e1-bffe-4d91f73a7d55","status":"rejected","score":1828700.58310131},
+    {"id":"bdd10d90-340f-43de-b764-ed2caa3320eb","status":"rejected","score":1827665.46821056},
+    {"id":"f84dd1ee-ee27-4147-945e-af7fcf202119","status":"rejected","score":1829338.38915465}
+  ],
+  "staged_candidate": "/tmp/flock-race-ZG4HkR/r1079",
+  "iterations": 5,
+  "stale_count": 0
+}

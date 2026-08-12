@@ -1,0 +1,5 @@
+{"ts":"2026-08-12T11:52:12-05:00","source":"orchestrator","level":"info","event":"heartbeat","detail":"alive"}
+{"ts":"2026-08-12T11:58:08-05:00","source":"orchestrator","level":"info","event":"heartbeat","detail":"candidate 1 validating; engineering lane active"}
+{"ts":"2026-08-12T12:41:30-05:00","source":"orchestrator","level":"info","event":"heartbeat","detail":"candidate 4 validating; candidate 5 exact-frontier control pre-staged; local host idle"}
+{"ts":"2026-08-12T12:49:18-05:00","source":"orchestrator","level":"info","event":"heartbeat","detail":"candidate 5 validating; five receipts started inside one-hour window; guardian continues to terminal"}
+{"ts":"2026-08-12T12:59:50-05:00","source":"orchestrator","level":"info","event":"heartbeat","detail":"campaign terminal; five verified submissions, no promotion, frontier retained"}
